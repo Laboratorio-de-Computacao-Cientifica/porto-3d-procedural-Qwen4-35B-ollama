@@ -206,4 +206,4 @@ Ao **Centro de Supercomputação para Inovação Industrial do SENAI CIMATEC**.
 
 ## Licença
 
-Apache License 2.0 — Copyright 2026 William.
+MIT License — Copyright (c) 2026 William da Silva Vianna. Veja [LICENSE](./LICENSE).
