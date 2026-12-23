@@ -181,6 +181,10 @@ Técnicas aplicadas: `InstancedMesh` para pilhas de contêineres, compartilhamen
 - Nuvens/vento presentes como conceito no ciclo de horário; partículas de chuva exigem clima "chuva".
 - Testado em Chromium headless (SwiftShader) e navegadores com WebGL 2; não testado em WebGL 1.
 
+## Agradecimentos especiais
+
+Ao **Centro de Supercomputação para Inovação Industrial do SENAI CIMATEC**.
+
 ## Licença
 
 Apache License 2.0 — Copyright 2026 William.
