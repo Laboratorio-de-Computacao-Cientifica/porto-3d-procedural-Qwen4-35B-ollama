@@ -89,7 +89,7 @@ export class Application {
     this.sceneMgr.group("water").add(this.water.mesh);
 
     // Terreno + cais
-    const ground = buildGround(this.mats, 900, 400, 0.02, -40);
+    const ground = buildGround(this.mats, 900, 440, 0.02, -200); // z de -420 a 20 (borda do cais)
     this.sceneMgr.group("ground").add(ground);
     const quay = new Quay(this.mats, this.geos, layout.quay.width, layout.quay.depth, layout.quay.height, layout.quay.edgeZ);
     this.sceneMgr.group("quay").add(quay.group);
@@ -103,7 +103,7 @@ export class Application {
       bottomColor: sceneConfig.ship.bottomColor,
       name: sceneConfig.ship.name,
     }, sceneConfig.seed);
-    this.ship.group.position.set(-10, layout.water.y + 2, layout.ship.mooredZ);
+    this.ship.group.position.set(-10, layout.water.y + 1.2, layout.ship.mooredZ);
     this.ship.group.rotation.y = Math.PI; // proa (+X) para leste, borda de bombordo encostada no cais
     this.sceneMgr.group("ship").add(this.ship.group);
 
@@ -114,9 +114,14 @@ export class Application {
       seed: sceneConfig.seed,
     });
     this.crane.group.position.set(20, layout.quay.height, layout.quay.edgeZ + 14);
+    // Alvos do ciclo: trolley sobre a fileira de contêineres do navio (mar,
+    // z>20) e sobre a pilha do pátio (terra, z<-20). Alturas de pousada
+    // referem-se ao topo das cargas em cada área (Y mundial).
     this.crane.setCycleTargets(
-      -30, // posição X (relativa ao guindaste) sobre o navio
-      30,  // posição X sobre o pátio (terra)
+      10,      // X relativo ao guindaste: sobre a carga do navio
+      55,      // X relativo ao guindaste: sobre a pilha do pátio
+      10.7,    // topo dos contêineres no convés (world Y)
+      10.5,    // topo da pilha do pátio (world Y, ~4 níveis)
     );
     this.crane.onPicked = () => { this.containersPicked++; };
     this.crane.onDropped = () => { this.containersMoved++; this.eventBus.emit("CONTAINER_DROPPED"); };
@@ -169,12 +174,13 @@ export class Application {
       [100, -12], [40, -12], [-40, -12], [-95, -14], [-108, -40],
       [-60, -88], [0, -92], [55, -88], [100, -60], [112, -30],
     ];
+    const vehiclesGroup = this.sceneMgr.group("vehicles");
     for (let i = 0; i < sceneConfig.vehicles.trucks; i++) {
       const pv = this.vehicles.add(
         { waypoints: truckRoute, speed: 8 + i * 1.5, closed: true },
         () => {
           const t = buildTruck(this.mats, this.geos, () => this.rng.next(), i % 2 === 0);
-          this.sceneMgr.group("ground").add(t.group);
+          vehiclesGroup.add(t.group);
           return t;
         },
         `CAMINHÃO PRT-${String(i + 1).padStart(2, "0")}`,
@@ -190,7 +196,7 @@ export class Application {
     this.vehicles.add(
       { waypoints: reachRoute, speed: 4, closed: true },
       () => {
-        this.sceneMgr.group("ground").add(reach.group);
+        vehiclesGroup.add(reach.group);
         return { group: reach.group, wheels: reach.wheels };
       },
       "REACH STACKER RS-01", 4
@@ -203,7 +209,7 @@ export class Application {
       () => {
         const fk = buildTruck(this.mats, this.geos, () => this.rng.next(), false);
         fk.group.scale.setScalar(0.35);
-        this.sceneMgr.group("ground").add(fk.group);
+        vehiclesGroup.add(fk.group);
         return { group: fk.group, wheels: fk.wheels };
       },
       "EMPILHADEIRA FK-01", 3
@@ -213,12 +219,12 @@ export class Application {
     const tug = buildTugboat(this.mats, this.geos);
     this.tugGroup = tug.group;
     this.tugCurve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-160, layout.water.y + 0.8, 80),
-      new THREE.Vector3(-40, layout.water.y + 0.8, 110),
-      new THREE.Vector3(90, layout.water.y + 0.8, 95),
-      new THREE.Vector3(170, layout.water.y + 0.8, 55),
-      new THREE.Vector3(60, layout.water.y + 0.8, 75),
-      new THREE.Vector3(-80, layout.water.y + 0.8, 70),
+      new THREE.Vector3(-160, layout.water.y + 0.8, 130),
+      new THREE.Vector3(-40, layout.water.y + 0.8, 160),
+      new THREE.Vector3(90, layout.water.y + 0.8, 140),
+      new THREE.Vector3(180, layout.water.y + 0.8, 100),
+      new THREE.Vector3(60, layout.water.y + 0.8, 110),
+      new THREE.Vector3(-80, layout.water.y + 0.8, 105),
     ], true, "catmullrom", 0.4);
     this.sceneMgr.group("maritime").add(tug.group);
 
@@ -246,6 +252,8 @@ export class Application {
     this.interaction.focusCallback = (center, dist) => this.camMgr.focusOn(center, dist);
     // Exposição da câmera para o modo isométrico ortográfico
     this.camMgr.onActiveCameraChanged = (cam) => this.renderMgr.setActiveCamera(cam);
+    // Modo isométrico (maquete) não usa neblina
+    this.camMgr.onFogSuppressed = (suppressed) => this.weather.setSuppressed(suppressed);
     this.camMgr.attachTo(this.renderMgr.renderer.domElement);
     this.renderMgr.bind(this.sceneMgr.scene, this.camMgr.perspective);
     this.renderMgr.setQuality(sceneConfig.quality);

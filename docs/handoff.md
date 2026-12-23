@@ -8,12 +8,13 @@ Aplicação web (TypeScript + Three.js + Vite) que gera 100% proceduralmente um 
 
 - Build de produção: OK (`npm run build` — tsc strict + Vite, sem erros).
 - Testes unitários: 11 testes Vitest passando (PRNG determinístico, controle temporal).
-- Validação em navegador: Chromium headless via Playwright, 9 screenshots reais em `public/screenshots/`, **nenhum erro de console**.
+- Validação em navegador: Chromium headless via Playwright, 20 screenshots reais (12:00, céu limpo) em `public/screenshots/`, **nenhum erro de console**.
 - Execução local: `npm install && npm run dev`.
 
 ## Funcionalidades concluídas
 
-- Navio procedural por lofting de seções transversais; superestrutura, radar rotativo, luzes de navegação, oscilação de atracação.
+- Navio procedural por lofting de seções transversais; superestrutura, radar rotativo, luzes de navegação, oscilação de atracação. Atracado com o casco assente na água (linha d'água justa ao casco); piso do pátio termina na borda do cais (z=20) para não invadir o mar.
+- Ciclo do guindaste parametrizado por alvos (`setCycleTargets`): pousada no convés do navio e no pátio, com alturas de carga corretas por área.
 - Guindaste STS treliçado (geometrias mescladas), trolley, spreader, cabos dinâmicos, FSM de 9 fases com easing.
 - Pátio com InstancedMesh por cor, matriz de ocupação 1–4 níveis, texturas Canvas de nervuras + IDs.
 - Caminhões/reach stacker/empilhadeira em curvas Catmull-Rom; rebocador marítimo; boias.

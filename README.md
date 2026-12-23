@@ -6,19 +6,45 @@ Projeto prova de conceito (PoC) para avaliar modelagem 3D procedural, renderiza�
 
 ## Screenshots reais
 
-Capturados da aplicação em execução (Playwright + Chromium, renderização real via WebGL). Não são imagens de referência — são resultados da implementação.
+Capturados da aplicação em execução (Playwright + Chromium, WebGL), às **12:00 com céu limpo**. Não são imagens de referência — são resultados da implementação. O script `npm run capture` regenera todas as capturas.
 
-| Visão geral | Navio | Guindaste |
-|---|---|---|
-| ![Visão geral](./public/screenshots/01-visao-geral.png) | ![Navio](./public/screenshots/02-navio.png) | ![Guindaste](./public/screenshots/03-guindaste.png) |
+### Composição geral
 
-| Pátio de contêineres | Veículos | Portaria/pátio |
+| Visão geral | Vista aérea | Isométrica (maquete) |
 |---|---|---|
-| ![Pátio](./public/screenshots/04-patio.png) | ![Veículos](./public/screenshots/05-veiculos.png) | ![Interação](./public/screenshots/07-interacao.png) |
+| ![Visão geral](./public/screenshots/01-visao-geral.png) | ![Vista aérea](./public/screenshots/02-vista-aerea.png) | ![Isométrica](./public/screenshots/19-isometrica.png) |
 
-| Pôr do sol | Modo noturno | Vista aérea |
+### Navio no mar
+
+| Atracado ao cais | Visto do mar aberto | Proa |
 |---|---|---|
-| ![Pôr do sol](./public/screenshots/06-por-do-sol.png) | ![Noturno](./public/screenshots/08-modo-noturno.png) | ![Aérea](./public/screenshots/09-vista-aerea.png) |
+| ![Navio no mar](./public/screenshots/03-navio-no-mar.png) | ![Do mar](./public/screenshots/04-navio-do-mar.png) | ![Proa](./public/screenshots/05-proa.png) |
+
+| Superestrutura de popa | Contêineres no convés |
+|---|---|
+| ![Popa](./public/screenshots/06-popa.png) | ![Convés](./public/screenshots/07-conves.png) |
+
+### Guindaste STS
+
+| Estrutura treliçada | Visto do pátio | Ciclo de carga (spreader/trolley) |
+|---|---|---|
+| ![Guindaste](./public/screenshots/08-guindaste.png) | ![Do pátio](./public/screenshots/09-guindaste-do-patio.png) | ![Ciclo](./public/screenshots/10-ciclo-de-carga.png) |
+
+### Pátio logístico e veículos
+
+| Pátio (bloco oeste) | Pátio (bloco leste) | Veículos em rota |
+|---|---|---|
+| ![Pátio oeste](./public/screenshots/11-patio-oeste.png) | ![Pátio leste](./public/screenshots/12-patio-leste.png) | ![Veículos](./public/screenshots/13-veiculos.png) |
+
+| Veículos no pátio | Armazéns | Portaria e torres |
+|---|---|---|
+| ![Veículos pátio](./public/screenshots/14-veiculos-patio.png) | ![Armazéns](./public/screenshots/15-armazens.png) | ![Torres](./public/screenshots/16-torres.png) |
+
+### Ambiente marítimo e interação
+
+| Rebocador em manobra | Seleção de objeto | Visão do horizonte |
+|---|---|---|
+| ![Rebocador](./public/screenshots/17-rebocador.png) | ![Interação](./public/screenshots/18-interacao.png) | ![Horizonte](./public/screenshots/20-horario.png) |
 
 ## Funcionalidades
 

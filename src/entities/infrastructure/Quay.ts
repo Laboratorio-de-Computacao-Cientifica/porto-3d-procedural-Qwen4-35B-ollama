@@ -116,7 +116,7 @@ export function buildGround(mats: MaterialFactory, width: number, depth: number,
   asphaltTex.repeat.set(width / 14, depth / 14);
   const ground = new THREE.Mesh(
     new THREE.PlaneGeometry(width, depth),
-    new THREE.MeshStandardMaterial({ color: 0x6a6d70, roughness: 0.95, metalness: 0.02, map: asphaltTex })
+    new THREE.MeshStandardMaterial({ color: 0x9ba0a4, roughness: 0.92, metalness: 0.02, map: asphaltTex })
   );
   ground.rotation.x = -Math.PI / 2;
   ground.position.set(0, centerY, centerZ);

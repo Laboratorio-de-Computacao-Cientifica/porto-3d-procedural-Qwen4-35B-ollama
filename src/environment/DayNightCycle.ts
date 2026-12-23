@@ -105,8 +105,8 @@ export class DayNightCycle {
     }
 
     // Hemisfério e ambiente acompanham
-    this.hemi.intensity = 0.3 + day * 0.8;
-    this.ambient.intensity = this.isNight() ? 0.8 : 0.15 + day * 0.3;
+    this.hemi.intensity = 0.45 + day * 1.0;
+    this.ambient.intensity = this.isNight() ? 0.8 : 0.3 + day * 0.35;
     this.ambient.color.setHex(this.isNight() ? 0x30405a : 0x404860);
     // Luz de preenchimento quente noturna simulando o pátio iluminado
     if (this.nightFill) {

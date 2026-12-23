@@ -33,6 +33,7 @@ export class CameraManager {
 
   private aspect = 1;
   private frustumSize = 120;
+  private isoFrustum = 95;
 
   constructor(container: HTMLElement) {
     const w = container.clientWidth;
@@ -97,6 +98,8 @@ export class CameraManager {
     return this.mode;
   }
 
+  onFogSuppressed?: (suppressed: boolean) => void;
+
   setMode(mode: CameraMode): void {
     if (mode === this.mode && mode !== "isometric") return;
     this.mode = mode;
@@ -107,6 +110,7 @@ export class CameraManager {
         this.orbitControls.object = this.perspective;
         this.orbitControls.enabled = true;
         this.cineActive = false;
+        this.onFogSuppressed?.(false);
         this.startTransition(
           { position: this.perspective.position.clone(), target: this.orbitControls.target.clone() },
           { position: new THREE.Vector3(118, 48, 128), target: new THREE.Vector3(-5, 12, 5) }
@@ -127,16 +131,19 @@ export class CameraManager {
       case "isometric": {
         this.active = this.ortho;
         this.onActiveCameraChanged?.(this.ortho);
-        const d = 300;
-        this.ortho.position.set(d, d, d);
-        this.ortho.lookAt(0, 0, 0);
-        this.ortho.left = -this.frustumSize * this.aspect;
-        this.ortho.right = this.frustumSize * this.aspect;
-        this.ortho.top = this.frustumSize;
-        this.ortho.bottom = -this.frustumSize;
+        this.isoFrustum = 95;
+        const d = 320;
+        const target = new THREE.Vector3(-10, 0, -10);
+        this.ortho.position.set(target.x + d, d, target.z + d);
+        this.ortho.lookAt(target);
+        this.ortho.left = -this.isoFrustum * this.aspect;
+        this.ortho.right = this.isoFrustum * this.aspect;
+        this.ortho.top = this.isoFrustum;
+        this.ortho.bottom = -this.isoFrustum;
         this.ortho.updateProjectionMatrix();
         this.orbitControls.enabled = false;
         this.cineActive = false;
+        this.onFogSuppressed?.(true);
         break;
       }
       case "cinematic":
@@ -228,10 +235,10 @@ export class CameraManager {
     this.aspect = width / height;
     this.perspective.aspect = this.aspect;
     this.perspective.updateProjectionMatrix();
-    this.ortho.left = -this.frustumSize * this.aspect;
-    this.ortho.right = this.frustumSize * this.aspect;
-    this.ortho.top = this.frustumSize;
-    this.ortho.bottom = -this.frustumSize;
+    this.ortho.left = -this.isoFrustum * this.aspect;
+    this.ortho.right = this.isoFrustum * this.aspect;
+    this.ortho.top = this.isoFrustum;
+    this.ortho.bottom = -this.isoFrustum;
     this.ortho.updateProjectionMatrix();
   }
 }

@@ -50,11 +50,19 @@ export class Ship {
     deck.receiveShadow = true;
     this.group.add(deck);
 
-    // Faixa de linha d'água e marcações de calado estilizadas
-    const waterlineMat = mats.paintedSteel(0xdad7cf, 0.6);
-    const wl = new THREE.Mesh(geos.box(L * 0.99, 0.35, B * 1.005), waterlineMat);
-    wl.position.set(0, 0.4, 0);
-    this.group.add(wl);
+    // Faixa de linha d'água: quatro planos verticais justos ao casco,
+    // sem ultrapassar as laterais (evita a "borda branca" visível do mar)
+    const waterlineMat = mats.paintedSteel(0xb8b5ac, 0.6);
+    for (const sz of [-1, 1]) {
+      const stripe = new THREE.Mesh(geos.box(L * 0.97, 0.5, 0.06), waterlineMat);
+      stripe.position.set(0, 0.15, sz * (B / 2 - 0.1));
+      this.group.add(stripe);
+    }
+    for (const sx of [-1, 1]) {
+      const stripe = new THREE.Mesh(geos.box(0.06, 0.5, B * 0.97), waterlineMat);
+      stripe.position.set(sx * (L / 2 - 0.4), 0.15, 0);
+      this.group.add(stripe);
+    }
     const draftMat = mats.paintedSteel(0xf2f2ee, 0.5);
     for (let i = 0; i < 8; i++) {
       const mark = new THREE.Mesh(geos.box(0.6, 0.5, 0.1), draftMat);
@@ -254,10 +262,11 @@ function buildHullGeometry(
   return geo;
 }
 
-/** Altura do perfil de seção: fundo no miolo, subindo para as bordas (bilge). */
+/** Altura do perfil de seção: fundo chato (bilge só nas quinas), laterais verticais. */
 function lerpRingY(a: number, bottom: number, top: number): number {
   const s = Math.abs(Math.sin(a));
-  const k = Math.pow(s, 0.15);
+  // fundo reto no miolo; sobe abruptamente apenas na bilge (quinas)
+  const k = Math.pow(s, 0.02);
   return bottom + (top - bottom) * k;
 }
 

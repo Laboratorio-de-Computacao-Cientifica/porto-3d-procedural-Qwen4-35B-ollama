@@ -17,6 +17,8 @@ interface CraneOptions {
 interface CycleTargets {
   shipX: number;
   yardX: number;
+  shipDeckY: number;
+  yardDeckY: number;
 }
 
 /**
@@ -43,7 +45,7 @@ export class Crane {
   private phaseTime = 0;
   private trolleyX = 0;
   private spreaderY = 0;
-  private targets: CycleTargets = { shipX: 0, yardX: 0 };
+  private targets: CycleTargets = { shipX: 0, yardX: 0, shipDeckY: 8.5, yardDeckY: 8.5 };
   private time = 0;
 
   onPicked?: (id: string) => void;
@@ -236,9 +238,9 @@ export class Crane {
     makeSelectable(this.group, info);
   }
 
-  /** Define as posições X-alvo do ciclo: sobre o navio e sobre o pátio. */
-  setCycleTargets(shipX: number, yardX: number): void {
-    this.targets = { shipX, yardX };
+  /** Define os alvos do ciclo: X do trolley sobre navio/pátio e alturas de pousada. */
+  setCycleTargets(shipX: number, yardX: number, shipDeckY = 8.5, yardDeckY = 8.5): void {
+    this.targets = { shipX, yardX, shipDeckY, yardDeckY };
   }
 
   /** Avança a máquina de estados. dt já escalado pela simulação. */
@@ -271,7 +273,7 @@ export class Crane {
       }
       case "DESCER": {
         this.spreaderY -= dt * 9;
-        const lowest = 8.5; // topo dos contêineres no navio (aprox.)
+        const lowest = this.targets.shipDeckY; // topo dos contêineres no navio
         if (this.spreaderY <= lowest) {
           this.spreaderY = lowest;
           this.enter("ACORLAR");
@@ -302,7 +304,7 @@ export class Crane {
       }
       case "DEPOSITAR": {
         this.spreaderY -= dt * 9;
-        const deckY = 8.5;
+        const deckY = this.targets.yardDeckY; // topo das pilhas do pátio
         if (this.spreaderY <= deckY) {
           this.spreaderY = deckY;
           this.enter("DESCORLAR");

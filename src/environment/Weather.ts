@@ -17,15 +17,26 @@ export class WeatherSystem {
     this.sceneMgr = sceneMgr;
   }
 
+  private baseDensity = 0.0018;
+  private suppressed = false;
+
   setWeather(w: Weather): void {
     this.current = w;
     if (w === "rain") this.enableRain(true);
     else this.enableRain(false);
+    this.baseDensity = w === "fog" ? 0.012 : w === "rain" ? 0.005 : 0.0018;
+    this.applyDensity();
+  }
 
+  /** Câmera isométrica (maquete) suprime a neblina. */
+  setSuppressed(suppressed: boolean): void {
+    this.suppressed = suppressed;
+    this.applyDensity();
+  }
+
+  private applyDensity(): void {
     const fog = this.sceneMgr.scene.fog as THREE.FogExp2 | null;
-    if (fog) {
-      fog.density = w === "fog" ? 0.012 : w === "rain" ? 0.006 : 0.0035;
-    }
+    if (fog) fog.density = this.suppressed ? 0.0002 : this.baseDensity;
   }
 
   get mode(): Weather {

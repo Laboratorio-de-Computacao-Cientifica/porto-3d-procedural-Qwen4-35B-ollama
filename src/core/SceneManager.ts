@@ -11,7 +11,7 @@ export class SceneManager {
   constructor() {
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0x9ec7de);
-    this.scene.fog = new THREE.FogExp2(0x9ec7de, 0.0035);
+    this.scene.fog = new THREE.FogExp2(0x9ec7de, 0.0018);
   }
 
   group(name: string): THREE.Group {

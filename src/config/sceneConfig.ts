@@ -60,12 +60,12 @@ export const sceneConfig: SceneConfig = {
     tugboatEnabled: true,
   },
   environment: {
-    hour: 16.5,
+    hour: 12,
     weather: "clear",
     windSpeed: 0.3,
     waterAnimation: true,
     fogEnabled: true,
-    fogDensity: 0.0035,
+    fogDensity: 0.0018,
   },
   ship: {
     length: 160,
@@ -101,7 +101,7 @@ export const layout = {
   ground: { width: 260, depth: 190, y: 0 },
   quay: { width: 230, depth: 38, height: 6.5, edgeZ: 20 },
   water: { y: -1.2 },
-  ship: { mooredZ: 42 },
+  ship: { mooredZ: 58 },
   yard: { originX: -115, originZ: -95 },
   buildings: { originX: -125, originZ: -55 },
 } as const;
