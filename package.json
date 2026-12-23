@@ -1,0 +1,25 @@
+{
+  "name": "porto-3d-procedural",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Ambiente portuário industrial 3D 100% procedural (Three.js + TypeScript + Vite)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "capture": "node scripts/capture-screenshots.mjs"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.170.0",
+    "playwright": "^1.49.0",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0",
+    "vitest": "^2.1.0"
+  }
+}

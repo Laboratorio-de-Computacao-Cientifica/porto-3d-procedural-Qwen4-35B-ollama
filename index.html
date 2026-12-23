@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Porto 3D — Simulação Portuária Procedural</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body>
+    <header id="topbar">
+      <span class="brand">PORTO 3D</span>
+      <span class="subtitle">Simulação Portuária Procedural</span>
+      <span class="spacer"></span>
+      <span id="sim-state" class="badge">READY</span>
+      <span id="perf" class="perf"></span>
+      <button id="btn-fullscreen" title="Tela cheia">⛶</button>
+      <button id="btn-help" title="Ajuda (H)">?</button>
+    </header>
+
+    <main id="layout">
+      <div id="viewport"></div>
+      <aside id="control-panel"></aside>
+    </main>
+
+    <div id="inspector" class="panel" hidden></div>
+    <div id="help-panel" class="panel" hidden></div>
+
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
